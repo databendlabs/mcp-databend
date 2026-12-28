@@ -91,6 +91,20 @@ Add the standard config above to your Gemini CLI `settings.json`.
 
 </details>
 
+<details>
+<summary>Amazon Bedrock AgentCore Integration</summary>
+
+
+mcp-databend can be hosted on Amazon Bedrock AgentCore Runtime behind a Streamable HTTP MCP interface and registered as an MCP server target in AgentCore Gateway.
+
+Architecture: MCP client → AgentCore Gateway → AgentCore Runtime (mcp-databend) → Databend Cloud
+
+Gateway uses IAM/SigV4 to invoke Runtime, while mcp-databend connects to Databend Cloud using a DSN.
+
+This deployment pattern has been validated through Gateway with tool discovery, database and table metadata inspection, and both execute_sql and execute_multi_sql. For example, SELECT 1 AS integration_check successfully returned integration_check = 1.
+
+</details>
+
 ## Safety Guarantees
 
 | Scope | Rules |
