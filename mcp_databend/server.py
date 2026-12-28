@@ -300,10 +300,12 @@ def create_stage(
     """
     logger.info(f"Creating stage '{name}' with URL '{url}'")
 
-    sql_parts = [f"CREATE STAGE {name}", f"URL = '{url}'"]
+    escaped_url = url.replace("\\", "\\\\").replace("'", "''")
+    sql_parts = [f"CREATE STAGE {name}", f"URL = '{escaped_url}'"]
 
     if connection_name:
-        sql_parts.append(f"CONNECTION = (CONNECTION_NAME = '{connection_name}')")
+        escaped_conn = connection_name.replace("\\", "\\\\").replace("'", "''")
+        sql_parts.append(f"CONNECTION = (CONNECTION_NAME = '{escaped_conn}')")
 
     sql = " ".join(sql_parts)
     return _execute_sql(sql)
